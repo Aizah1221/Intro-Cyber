@@ -8,11 +8,31 @@ usernames=("user1" "user2" "user3")
 # create the users by looping through the array
 for username in "${usernames[@]}"
 do
-    sudo userdel "$username"
-    sudo rm -rf /home/"$username"
-    sudo useradd -m "$username"
-    mkdir "homework"
-    mkdir "projects"
+
+#Deletes the directories and the users, then adds them back
+    sudo rm -rf /home/user1
+    sudo rm -rf /home/user2
+    sudo rm -rf /home/user3
+    sudo userdel user1
+    sudo userdel user2
+    sudo userdel user3
+    sudo useradd -m user1
+    sudo useradd -m user2
+    sudo useradd -m user3
+
 done
 
 echo "Successfully created users"
+
+# Makes directories "homework" and "projects" in the home directory for each user
+sudo mkdir /home/user1/homework
+sudo mkdir /home/user1/projects
+sudo mkdir /home/user2/homework
+sudo mkdir /home/user2/projects
+sudo mkdir /home/user3/homework
+sudo mkdir /home/user3/projects
+
+echo "Successfully created user directories"
+
+sudo touch /home/user1/homework/homework1
+echo "My Answers" >/home/user1/homework/homework1
