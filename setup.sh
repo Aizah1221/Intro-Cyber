@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# This script must be run with sudo
 # This script creates multiple users based on an array of usernames.
 #
 # Username array
@@ -36,3 +37,9 @@ echo "Successfully created user directories"
 
 sudo touch /home/user1/homework/homework1
 echo "My Answers" >/home/user1/homework/homework1
+
+echo "Successfully created file homework1 and a line 'My Answers'"
+
+sudo ln /home/user1/homework/homework1 /home/user2/homework/homework1
+
+echo "Hard link created from homework1 in User 2 homework directory to homework1 in User 1 homework directory."
